@@ -1,0 +1,15 @@
+# Parameter node patrol (Fase 2). Koordinat dalam frame "map".
+# Frame map = posisi spawn robot saat SLAM dimulai, jadi spawn (0, 0) = map (0, 0).
+# Cek koordinat lain: klik "Publish Point" di RViz lalu lihat topic /clicked_point.
+patrol:
+  ros__parameters:
+    initial_pose: [0.0, 0.0, 0.0]          # x, y, yaw
+    #            x     y     yaw(rad)
+    waypoints: [ 1.7,  1.95, 0.0,     # lorong antara rak A & B
+                 1.7, -3.2,  3.14,    # area produksi, selatan conveyor
+                -2.0, -2.4,  3.14,    # ruang loading (barat daya)
+                -2.4,  2.4,  1.57,    # ruang kantor (barat laut)
+                 0.0,  0.0,  0.0]     # kembali ke dock charging
+    names: ["Lorong_Rak", "Area_Produksi", "Ruang_Loading", "Ruang_Kantor", "Dock_Home"]
+    loops: 2
+    goal_timeout: 60.0
