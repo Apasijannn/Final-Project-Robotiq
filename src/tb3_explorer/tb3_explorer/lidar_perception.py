@@ -42,3 +42,35 @@ def sector_min(ranges, angle_min, angle_increment, start_deg, end_deg,
         if _in_sector(deg, start_deg, end_deg) and r < best:
             best = r
     return best
+
+
+def extract_sectors(ranges, angle_min, angle_increment,
+                    range_max=math.inf, range_min=0.0):
+    """Ekstrak jarak terdekat untuk 4 sektor standar: depan, kiri, kanan, belakang."""
+    args = (ranges, angle_min, angle_increment)
+    kwargs = {'range_max': range_max, 'range_min': range_min}
+    return Sectors(
+        front=sector_min(*args, -30, 30, **kwargs),
+        left=sector_min(*args, 30, 100, **kwargs),
+        right=sector_min(*args, -100, -30, **kwargs),
+        rear=sector_min(*args, 150, -150, **kwargs),
+    )
+
+
+def apply_safety(linear_x, angular_z, sectors,
+                 side_clearance=0.35, rear_clearance=0.35):
+    """Lapisan pengaman kecepatan sebelum dikirim ke /cmd_vel.
+
+    - Mencegah mundur menabrak halangan belakang.
+    - Mencegah belok ke arah sisi yang terlalu mepet saat bergerak maju.
+    """
+    if linear_x < 0.0 and sectors.rear < rear_clearance:
+        linear_x = 0.0
+
+    if linear_x > 0.0:
+        if angular_z > 0.0 and sectors.left < side_clearance:
+            angular_z = 0.0
+        elif angular_z < 0.0 and sectors.right < side_clearance:
+            angular_z = 0.0
+
+    return linear_x, angular_z
