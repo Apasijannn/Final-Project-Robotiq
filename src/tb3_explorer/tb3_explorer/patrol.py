@@ -1,12 +1,3 @@
-"""Node patrol: kirim daftar waypoint ke Nav2 satu per satu (Pemilik: #8 Patrol Mission).
-
-Dipakai di Fase 2 (peta dari Fase 1 + Nav2). Parameter (config/patrol.yaml):
-  initial_pose : [x, y, yaw]          posisi awal robot di peta (= titik spawn)
-  waypoints    : [x1, y1, yaw1, x2, y2, yaw2, ...]  (yaw dalam radian)
-  names        : nama tiap waypoint, untuk log
-  loops        : jumlah putaran patroli
-  goal_timeout : detik maksimum per waypoint sebelum dibatalkan
-"""
 import rclpy
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
