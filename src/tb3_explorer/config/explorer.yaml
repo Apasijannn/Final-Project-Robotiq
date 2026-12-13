@@ -1,0 +1,11 @@
+# Parameter node explorer (Fase 1). Setel di sini, tidak perlu ubah kode.
+explorer:
+  ros__parameters:
+    forward_speed: 0.22   # m/s (maks TurtleBot3 waffle ~0.26)
+    turn_speed: 0.6       # rad/s
+    safe_distance: 0.5    # m, halangan depan < ini -> berhenti & putar
+    wall_distance: 0.5    # m, jarak ideal ke dinding kanan saat wall following
+    wall_detect: 0.9      # m, dinding kanan dianggap ada kalau < ini
+    kp: 1.5               # gain kontrol P wall following
+    turn_timeout: 6.0     # s, putar lebih lama dari ini = terjebak -> RECOVERY
+    recovery_time: 1.5    # s, lama mundur saat RECOVERY
