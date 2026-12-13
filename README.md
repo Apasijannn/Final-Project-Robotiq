@@ -273,6 +273,40 @@ python3 test/test_patrol_utils.py
 python3 worlds/validate_world.py
 ```
 
+## Hasil Pengujian & Benchmark
+
+Pengujian end-to-end dilakukan pada **Ubuntu 24.04 (WSL2) + ROS 2 Jazzy + Gazebo Harmonic**.
+
+### 1. Verifikasi Otomatis (`scripts/benchmark_check.py`)
+
+| Pemeriksaan | Modul | Hasil |
+|---|---|---|
+| Validasi geometri `gudang.sdf` | #2 | PASS |
+| Unit test LiDAR perception (`test_lidar_perception.py`) | #3 | PASS |
+| Unit test Explorer state machine (`test_explorer_logic.py`) | #4 | PASS |
+| Unit test Patrol utils (`test_patrol_utils.py`) | #8 / #9 | PASS |
+| Kelengkapan konfigurasi (`explorer`, `slam`, `nav2`, `patrol`) | #5–#8 | PASS (4/4) |
+| Ketersediaan peta Fase 1 (`maps/gudang.yaml`) | #6 | PASS |
+| Cakupan waypoint patroli di peta | #8 / #9 | PASS |
+
+### 2. Pengujian End-to-End Fase 1 (Eksplorasi Otonom + SLAM)
+
+| Metrik | Hasil |
+|---|---|
+| Durasi eksplorasi (log) | 12 menit 49 detik (769 s) |
+| Jumlah `RECOVERY` | 0× (tidak pernah terjebak) |
+| Kualitas peta SLAM | Dinding luar lurus & utuh, ruang Barang Bernilai dan 3 rak terpetakan rapi |
+
+### 3. Pengujian End-to-End Fase 2 (Patroli Otonom Nav2)
+
+Misi: **8 waypoint × 2 putaran = 16 target** (`Penerimaan → Barang_Bernilai → Masuk_Lorong_1 → Keluar_Lorong_1 → Lorong_2 → Pengemasan → Pengiriman → Dock`).
+
+| Putaran | Waypoint Tercapai | Durasi | Gagal / Batal / Ditolak |
+|---|---|---|---|
+| Putaran 1 | 8 / 8 | 5 menit 58 detik (357,8 s) | 0 / 0 / 0 |
+| Putaran 2 | 8 / 8 | 5 menit 48 detik (348,0 s) | 0 / 0 / 0 |
+| **Total / Rata-rata** | **16 / 16 (100%)** | **11 menit 46 detik** (~5 m 53 d / putaran) | **0 / 0 / 0** |
+
 ## Troubleshooting
 - **Robot tidak bergerak padahal `/cmd_vel` ada isinya:** di Jazzy, TurtleBot3 memakai `geometry_msgs/TwistStamped`. Cek dengan `ros2 topic info /cmd_vel -v`.
 - **Error `TURTLEBOT3_MODEL`:** jalankan `export TURTLEBOT3_MODEL=waffle` (launch sudah mengisi default `waffle`).
@@ -280,7 +314,20 @@ python3 worlds/validate_world.py
 - **Gazebo berat / lag:** tutup aplikasi lain. GUI Gazebo bisa ditutup, simulasi tetap jalan di server.
 
 ## Screenshot
-_Tambahkan: peta saat terbentuk di RViz, world gudang di Gazebo, dan robot saat patroli._
+
+### Rute Patroli (8 Waypoint)
+![Rute patroli](docs/rute_patroli.png)
+
+### Hasil Verifikasi QA (`benchmark_check.py`)
+![Hasil QA benchmark_check.py](docs/qa_benchmark.png)
+
+### Fase 1: Peta SLAM di RViz
+![Peta SLAM di RViz](docs/fase1_peta_rviz.png)
+
+### Fase 2: Patroli Otonom Nav2 (Gazebo, RViz & Log Hasil)
+![Robot patroli di Gazebo](docs/gazebo_gudang.jpg)
+![Patroli Nav2 di RViz](docs/fase2_patroli_rviz.jpg)
+![Log hasil patroli 16/16 sukses](docs/fase2_patroli_log.png)
 
 ## Kredit
 Node `explorer` dikembangkan dari ide obstacle avoider di
