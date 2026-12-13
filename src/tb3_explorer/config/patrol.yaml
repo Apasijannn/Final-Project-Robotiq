@@ -5,11 +5,14 @@ patrol:
   ros__parameters:
     initial_pose: [0.0, 0.0, 0.0]          # x, y, yaw
     #            x     y     yaw(rad)
-    waypoints: [ 1.7,  1.95, 0.0,     # lorong antara rak A & B
-                 1.7, -3.2,  3.14,    # area produksi, selatan conveyor
-                -2.0, -2.4,  3.14,    # ruang loading (barat daya)
-                -2.4,  2.4,  1.57,    # ruang kantor (barat laut)
+    waypoints: [-3.3,  0.6,  3.14,    # penerimaan, menghadap gerbang masuk
+                -3.5,  5.5,  1.57,    # ruang barang bernilai, menghadap lemari besi
+                -0.1,  5.1, -1.57,    # masuk lorong 1 (rak A & B) dari utara
+                -0.1,  1.9, -1.57,    # keluar lorong 1 di selatan
+                 1.5,  5.1,  1.57,    # keluar lorong 2 (rak B & C) di utara, masuk dari selatan
+                 3.5,  4.6,  0.0,     # pengemasan, menghadap conveyor
+                 3.6,  0.4,  0.0,     # pengiriman, menghadap gerbang keluar
                  0.0,  0.0,  0.0]     # kembali ke dock charging
-    names: ["Lorong_Rak", "Area_Produksi", "Ruang_Loading", "Ruang_Kantor", "Dock_Home"]
+    names: ["Penerimaan", "Barang_Bernilai", "Masuk_Lorong_1", "Keluar_Lorong_1", "Lorong_2", "Pengemasan", "Pengiriman", "Dock"]
     loops: 2
     goal_timeout: 60.0
