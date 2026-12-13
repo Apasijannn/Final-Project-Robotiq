@@ -5,6 +5,12 @@ Final Project Robotika (topik **A. Autonomous Navigation**). TurtleBot3 Waffle d
 1. **Fase 1, Eksplorasi:** robot menjelajah world kustom sendiri (node `explorer`, tanpa teleop) sambil SLAM Toolbox membangun peta.
 2. **Fase 2, Patroli:** Nav2 memakai peta hasil Fase 1, lalu node `patrol` mengirim robot ke beberapa waypoint secara berulang.
 
+## Video Demo
+
+[![Preview demo robot: Fase 1 menjelajah, lalu Fase 2 patroli](docs/preview_demo.gif)](video_demo.mp4)
+
+Preview di atas tanpa suara dan dipercepat 15x. Klik gambarnya untuk membuka [video demo lengkap dengan penjelasan (3 menit)](video_demo.mp4).
+
 ## Pembagian Tugas (9 Anggota — Paralel & Merata)
 
 Proyek ini dipecah menjadi **9 modul independen dengan kepemilikan file yang terpisah** sehingga seluruh anggota dapat bekerja secara paralel dengan beban teknis yang setara dan minim konflik Git.
@@ -295,11 +301,11 @@ Pengujian end-to-end dilakukan pada **Ubuntu 24.04 (WSL2) + ROS 2 Jazzy + Gazebo
 |---|---|
 | Durasi eksplorasi (log) | 12 menit 49 detik (769 s) |
 | Jumlah `RECOVERY` | 0× (tidak pernah terjebak) |
-| Kualitas peta SLAM | Dinding luar lurus & utuh, ruang Barang Bernilai dan 3 rak terpetakan rapi |
+| Kualitas peta SLAM | Dinding luar lurus & utuh, ruang Bunker dan 3 rak terpetakan rapi |
 
 ### 3. Pengujian End-to-End Fase 2 (Patroli Otonom Nav2)
 
-Misi: **8 waypoint × 2 putaran = 16 target** (`Penerimaan → Barang_Bernilai → Masuk_Lorong_1 → Keluar_Lorong_1 → Lorong_2 → Pengemasan → Pengiriman → Dock`).
+Misi: **8 waypoint × 2 putaran = 16 target** (`Penerimaan → Bunker → Masuk_Lorong_1 → Keluar_Lorong_1 → Lorong_2 → Pengemasan → Pengiriman → Dock`).
 
 | Putaran | Waypoint Tercapai | Durasi | Gagal / Batal / Ditolak |
 |---|---|---|---|

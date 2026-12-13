@@ -73,7 +73,7 @@ BOUNDS_TOL = 1e-5
 
 DEFAULT_WAYPOINTS: list[tuple[str, float, float]] = [
     ('Penerimaan', -3.3, 0.6),
-    ('Barang_Bernilai', -3.5, 5.5),
+    ('Bunker', -3.5, 5.5),
     ('Masuk_Lorong_1', -0.1, 5.1),
     ('Keluar_Lorong_1', -0.1, 1.9),
     ('Lorong_2', 1.5, 5.1),
