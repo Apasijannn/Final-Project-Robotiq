@@ -1,0 +1,31 @@
+# Pengaturan SLAM Toolbox (Fase 1). Pemilik: #6 SLAM & Mapping.
+# Dibaca oleh launch/explore.launch.py. Parameter yang tidak ditulis di sini memakai
+# nilai bawaan SLAM Toolbox. Setelah mengubah file ini cukup jalankan ulang launch
+# (dengan colcon build --symlink-install tidak perlu build ulang).
+slam_toolbox:
+  ros__parameters:
+    # Frame dan topic TurtleBot3, jangan diubah.
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_footprint
+    scan_topic: /scan
+    mode: mapping
+    use_map_saver: true
+
+    # Kualitas peta
+    resolution: 0.05              # m per piksel peta
+    max_laser_range: 3.5          # jangkauan LiDAR TurtleBot3 (LDS) 3.5 m
+    min_laser_range: 0.12
+
+    # Seberapa sering peta diperbarui. Arena kecil, jadi dibuat lebih rapat dari bawaan.
+    map_update_interval: 2.0      # detik, pembaruan tampilan peta di RViz
+    minimum_travel_distance: 0.2  # m, robot harus bergerak sejauh ini sebelum scan baru dipakai
+    minimum_travel_heading: 0.2   # rad, atau berputar sebesar ini
+    minimum_time_interval: 0.5
+
+    # Loop closure: merapikan peta saat robot kembali ke tempat yang pernah dilewati.
+    do_loop_closing: true
+
+    transform_publish_period: 0.02
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
