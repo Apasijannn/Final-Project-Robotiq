@@ -23,6 +23,50 @@ def run_step(label, cmd):
     return ok
 
 
+def check_map_covers_waypoints(map_yaml_path):
+    """Pastikan seluruh waypoint patroli berada di area FREE pada peta hasil SLAM."""
+    try:
+        import yaml
+    except ImportError:
+        return True, []
+
+    with open(map_yaml_path, 'r', encoding='utf-8') as f:
+        meta = yaml.safe_load(f)
+    pgm_path = os.path.join(os.path.dirname(map_yaml_path), meta['image'])
+    if not os.path.isfile(pgm_path):
+        return False, [f"File gambar peta tidak ditemukan: {meta['image']}"]
+
+    with open(pgm_path, 'rb') as f:
+        magic = f.readline().strip()
+        if magic != b'P5':
+            return False, [f'Format PGM tidak didukung: {magic!r}']
+        line = f.readline()
+        while line.startswith(b'#'):
+            line = f.readline()
+        w, h = map(int, line.split())
+        f.readline()  # maxval
+        data = f.read()
+
+    with open(os.path.join(PKG_DIR, 'config', 'patrol.yaml'), 'r', encoding='utf-8') as f:
+        patrol_cfg = yaml.safe_load(f)['patrol']['ros__parameters']
+    wps = patrol_cfg['waypoints']
+    names = patrol_cfg.get('names', [])
+    ox, oy = meta['origin'][0], meta['origin'][1]
+    res = meta['resolution']
+
+    issues = []
+    for i in range(0, len(wps), 3):
+        wx, wy = wps[i], wps[i + 1]
+        label = names[i // 3] if i // 3 < len(names) else f'WP#{i // 3 + 1}'
+        px = int((wx - ox) / res)
+        py = h - 1 - int((wy - oy) / res)
+        if not (0 <= px < w and 0 <= py < h):
+            issues.append(f'{label} ({wx}, {wy}): di luar batas peta')
+        elif data[py * w + px] <= 250:
+            issues.append(f'{label} ({wx}, {wy}): belum FREE (val={data[py * w + px]})')
+    return len(issues) == 0, issues
+
+
 def main():
     checks = [
         ('Validasi geometri gudang.sdf (#2)', [sys.executable, 'worlds/validate_world.py']),
@@ -49,6 +93,11 @@ def main():
     map_yaml = os.path.join(PKG_DIR, 'maps', 'gudang.yaml')
     if os.path.isfile(map_yaml):
         print('[PASS] Peta Fase 1 tersedia: maps/gudang.yaml (siap Fase 2)')
+        wp_ok, wp_issues = check_map_covers_waypoints(map_yaml)
+        print(f'[{"PASS" if wp_ok else "FAIL"}] Cek cakupan waypoint patroli di peta')
+        for issue in wp_issues:
+            print(f'  - {issue}')
+        all_ok &= wp_ok
     else:
         print('[INFO] maps/gudang.yaml belum ada — jalankan Fase 1 & map_saver_cli terlebih dahulu.')
 

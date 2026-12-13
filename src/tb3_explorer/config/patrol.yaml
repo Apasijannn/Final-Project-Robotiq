@@ -15,4 +15,4 @@ patrol:
                  0.0,  0.0,  0.0]     # kembali ke dock charging
     names: ["Penerimaan", "Barang_Bernilai", "Masuk_Lorong_1", "Keluar_Lorong_1", "Lorong_2", "Pengemasan", "Pengiriman", "Dock"]
     loops: 2
-    goal_timeout: 60.0
+    goal_timeout: 90.0
